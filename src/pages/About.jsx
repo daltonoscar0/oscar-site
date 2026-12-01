@@ -59,7 +59,7 @@ export default function About() {
         </p>
 
         <div className="about-side">
-          <a className="btn px-host" href="/resume.docx">
+          <a className="btn px-host" href="/resume.pdf" target="_blank" rel="noreferrer">
             resume <Pixel glyph="arrow" size={14} spread={0.6} />
           </a>
           <div>
