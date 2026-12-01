@@ -41,7 +41,7 @@ export const site = {
     { label: "School Email", value: "odalton1@swarthmore.edu", href: "mailto:odalton1@swarthmore.edu" },
     { label: "GitHub", value: "daltonoscar0", href: "https://github.com/daltonoscar0" },
     { label: "CS Website", value: "cs.swarthmore.edu/~odalton1", href: "https://www.cs.swarthmore.edu/~odalton1/" },
-    { label: "Resume", value: "See my resume!", href: "/resume.docx" },
+    { label: "Resume", value: "See my resume!", href: "/resume.pdf" },
     { label: "Letterboxd", value: "opd68", href: "https://letterboxd.com/opd68/" },
     { label: "LinkedIn", value: "in/oscarpdalton", href: "https://www.linkedin.com/in/oscarpdalton/" },
   ],
