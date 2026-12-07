@@ -540,7 +540,7 @@ export function CommitsSection() {
 export default function Commits() {
   useEffect(() => {
     document.title = "commits · Oscar Dalton";
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" });
     return () => {
       document.title = "Oscar Dalton";
     };

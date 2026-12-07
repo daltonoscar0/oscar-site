@@ -17,26 +17,33 @@ import BlogPost, { BlogSection } from "./pages/Blog.jsx";
 // /frontend route needs them.
 const Frontend = lazy(() => import("./frontend/Frontend.jsx"));
 
-// Old routes still land on the right section of the home page.
-const ROUTE_TO_SECTION = {
-  "/about": "about",
-  "/projects": "projects",
-  "/books": "now",
-  "/contact": "contact",
-  "/blog": "blog",
-};
-
 function Home() {
   const { pathname, hash } = useLocation();
 
+  // A hash means a link asked for a section (main.jsx has already decided
+  // which hashes count). Everything else opens at the top, including arriving
+  // here from a post, where the old scroll position would otherwise carry
+  // over. All of it is instant: the page scrolls smoothly for the reader,
+  // and animating a landing means showing the wrong part of the page first.
   useEffect(() => {
-    const id = hash ? hash.slice(1) : ROUTE_TO_SECTION[pathname.replace(/\/$/, "")];
-    if (!id) return;
-    const go = () => document.getElementById(id)?.scrollIntoView({ block: "start" });
+    const id = hash ? hash.slice(1) : "";
+    if (!id) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+    const go = () => document.getElementById(id)?.scrollIntoView({ behavior: "instant", block: "start" });
     requestAnimationFrame(go);
-    // Sections above can grow once GitHub data arrives; land again after that.
-    const t = setTimeout(go, 900);
-    return () => clearTimeout(t);
+    // Sections above can grow once GitHub data arrives; land again after
+    // that, unless the reader has started scrolling in the meantime.
+    let taken = false;
+    const release = () => (taken = true);
+    const events = ["wheel", "touchstart", "keydown"];
+    events.forEach((e) => window.addEventListener(e, release, { once: true, passive: true }));
+    const t = setTimeout(() => !taken && go(), 900);
+    return () => {
+      clearTimeout(t);
+      events.forEach((e) => window.removeEventListener(e, release));
+    };
   }, [pathname, hash]);
 
   return (

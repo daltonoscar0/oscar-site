@@ -59,8 +59,13 @@ export default function BlogPost() {
 
   useEffect(() => {
     document.title = post ? `${post.title} · Oscar Dalton` : "blog · Oscar Dalton";
-    // Open at the top unless the link points at a paragraph or note.
-    if (!window.location.hash) window.scrollTo(0, 0);
+    // Open at the top unless the link points at a paragraph or note. The
+    // paragraph is found here rather than left to the browser: by the time
+    // the post has rendered the browser has given up on the fragment.
+    const id = window.location.hash.slice(1);
+    const target = id ? document.getElementById(id) : null;
+    if (target) target.scrollIntoView({ behavior: "instant", block: "start" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
     return () => {
       document.title = "Oscar Dalton";
     };

@@ -21,7 +21,9 @@ export function jumpTo(e, id, pathname) {
   if (!el) return;
   e.preventDefault();
   el.scrollIntoView({ behavior: "smooth", block: "start" });
-  window.history.replaceState(null, "", id === "home" ? "/" : `/#${id}`);
+  // Marked as the dock's own doing, so a later reload opens at the top
+  // instead of treating this hash as a deep link (see main.jsx).
+  window.history.replaceState({ dock: true }, "", id === "home" ? "/" : `/#${id}`);
 }
 
 export default function Nav() {
