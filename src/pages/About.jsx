@@ -23,12 +23,12 @@ export default function About() {
       <SectionHead n="01" title="about" />
       <div className="about-grid">
         <p className="statement">
-          I’m an Honors Linguistics and Computer Science double major at{" "}
+          I’m an Honors Linguistics and Computer Science double major with an
+          honors minor in Pure Math at{" "}
           <a className="jump" href="https://www.swarthmore.edu" target="_blank" rel="noreferrer">
-            Swarthmore
+            Swarthmore College
           </a>
-          , with a minor in Pure Mathematics. I work on syntactic processing in
-          neural{" "}
+          . I work on syntactic processing in neural{" "}
           <Jump to="lm" g="lm" after=",">
             language models
           </Jump>{" "}

@@ -8,7 +8,7 @@ export const site = {
 
   degree: [
     "Honors Linguistics & Computer Science",
-    "minor in Pure Mathematics",
+    "honors minor in Pure Math",
     "Swarthmore College",
   ],
 
