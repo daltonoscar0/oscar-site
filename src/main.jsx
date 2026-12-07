@@ -12,7 +12,7 @@ if ("scrollRestoration" in window.history) {
   window.history.scrollRestoration = "manual";
 }
 {
-  const old = ["/about", "/projects", "/books", "/contact"];
+  const old = ["/about", "/projects", "/books", "/contact", "/blog"];
   const path = window.location.pathname.replace(/\/$/, "");
   if (window.location.hash || old.includes(path)) {
     window.history.replaceState(null, "", old.includes(path) ? "/" : window.location.pathname);

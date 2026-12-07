@@ -1,20 +1,20 @@
-// SOCIAL WRITINGS & ACADEMIC PAPERS
+import { posts, postHref } from "./blog.js";
+
+// ESSAYS & ACADEMIC PAPERS
 // GitHub projects are pulled automatically from the GitHub API;
 // you never list those here. These two arrays are for everything
 // else. Each entry appears as a card on the Projects page,
 // filterable by its tags.
 
-export const writings = [
-  // TODO: add social writings as they're published. Example shape:
-  //
-  // {
-  //   title: "Your Big Brother Doesn't Love You: On Surveillance",
-  //   description: "A long-form essay on state and corporate surveillance as a unified architecture.",
-  //   href: "https://…",
-  //   date: "2026",
-  //   tags: ["social paper"],
-  // },
-];
+// Essays come from the blog (src/data/blog.js), so a post only has to be
+// written once to show up in both places.
+export const writings = posts.map((p) => ({
+  title: p.title,
+  description: p.description,
+  href: postHref(p),
+  date: p.date.slice(0, 4),
+  tags: ["essay"],
+}));
 
 export const papers = [
   // TODO: add academic papers as they're published. Example shape:

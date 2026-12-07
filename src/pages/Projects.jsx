@@ -136,7 +136,7 @@ export default function Projects() {
         <ul className="list">
           {visible.map((item) => (
             <li key={item.href}>
-              <a href={item.href} target="_blank" rel="noreferrer" className="px-host">
+              <ItemLink href={item.href} className="px-host">
                 <Pixel glyph="dot" size={8} spread={2} />
                 <span className="list-main">
                   <span className="list-title">{item.title}</span>
@@ -145,7 +145,7 @@ export default function Projects() {
                   )}
                 </span>
                 <span className="list-meta">{item.date}</span>
-              </a>
+              </ItemLink>
             </li>
           ))}
         </ul>
@@ -160,6 +160,22 @@ export default function Projects() {
   );
 }
 
+// Blog posts stay in this tab; PDFs and GitHub open a new one.
+function ItemLink({ href, children, ...rest }) {
+  if (href.startsWith("/blog/")) {
+    return (
+      <Link to={href} {...rest}>
+        {children}
+      </Link>
+    );
+  }
+  return (
+    <a href={href} target="_blank" rel="noreferrer" {...rest}>
+      {children}
+    </a>
+  );
+}
+
 function ordinal(n) {
   const s = ["th", "st", "nd", "rd"];
   const v = n % 100;
@@ -167,5 +183,5 @@ function ordinal(n) {
 }
 
 function label(t) {
-  return { All: "all", "GitHub project": "code", "academic paper": "papers" }[t] || t;
+  return { All: "all", "GitHub project": "code", "academic paper": "papers", essay: "essays" }[t] || t;
 }

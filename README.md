@@ -10,10 +10,13 @@ npm run build    # → dist/
 
 ## Pages
 
-- `/` is one long page: about, research, now (with books), projects,
-  commits, contact.
-  Old links (`/about`, `/projects`, `/books`, `/contact`) jump to the
+- `/` is one long page: about, research, now (with books), commits,
+  projects, blog, contact.
+  Old links (`/about`, `/projects`, `/books`, `/contact`, `/blog`) jump to the
   matching section.
+- `/blog/<slug>` is one blog post, set in a monospace face with numbered
+  paragraphs, footnotes and a bibliography. Every post is also listed under
+  projects, tagged `essay`.
 - `/commits` lists every public commit, newest first, grouped by day.
   It loads 100 at a time as you scroll, and each row opens to show the
   full message, comment count, and changed files.
@@ -29,7 +32,8 @@ npm run build    # → dist/
 | name, degree, links       | `src/config.js`           |
 | research areas            | `src/data/research.js`    |
 | now                       | `src/data/now.json`       |
-| papers, writing           | `src/data/works.js`       |
+| papers                    | `src/data/works.js`       |
+| blog posts and essays     | `src/data/blog.js` (PDFs in `public/writing/`) |
 | books (shown under now)   | `src/data/books.js`       |
 | pixel icons               | `GLYPHS` in `src/components/Pixel.jsx` |
 

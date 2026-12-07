@@ -11,7 +11,7 @@ export default function Contact() {
     <footer id="contact" className="footer" aria-label="Contact">
       <div className="footer-grid">
         <div>
-          <p className="shead-n footer-n">06</p>
+          <p className="shead-n footer-n">07</p>
           <h2 className="footer-title">say hi.</h2>
           <nav className="footer-nav" aria-label="Footer navigation">
             {sections

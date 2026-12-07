@@ -9,6 +9,7 @@ export const sections = [
   { id: "now", label: "now", glyph: "now" },
   { id: "commits", label: "commits", glyph: "commits" },
   { id: "projects", label: "projects", glyph: "projects" },
+  { id: "blog", label: "blog", glyph: "doc" },
   { id: "contact", label: "contact", glyph: "talk" },
 ];
 
@@ -26,10 +27,12 @@ export function jumpTo(e, id, pathname) {
 export default function Nav() {
   const { pathname } = useLocation();
   const onCommits = pathname.startsWith("/commits");
+  const onBlog = pathname.startsWith("/blog/");
   const [active, setActive] = useState("home");
 
   useEffect(() => {
     if (onCommits) return setActive("commits");
+    if (onBlog) return setActive("blog");
     // Current section = the lowest one whose top has passed 40% of the screen.
     let frame = 0;
     const update = () => {
@@ -58,7 +61,7 @@ export default function Nav() {
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
     };
-  }, [onCommits]);
+  }, [onCommits, onBlog]);
 
   // On narrow screens the dock scrolls sideways; keep the active tab visible.
   useEffect(() => {

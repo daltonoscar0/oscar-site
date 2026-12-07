@@ -9,6 +9,7 @@ import Now from "./pages/Now.jsx";
 import Projects from "./pages/Projects.jsx";
 import Contact from "./pages/Contact.jsx";
 import Commits, { CommitsSection } from "./pages/Commits.jsx";
+import BlogPost, { BlogSection } from "./pages/Blog.jsx";
 // The TTS front-end demo. Source of truth is the frontend-demo repo, which
 // copies the component, its stylesheet and the saved evaluation results into
 // src/frontend/ and the WebAssembly build into public/frontend/ with
@@ -22,6 +23,7 @@ const ROUTE_TO_SECTION = {
   "/projects": "projects",
   "/books": "now",
   "/contact": "contact",
+  "/blog": "blog",
 };
 
 function Home() {
@@ -46,6 +48,7 @@ function Home() {
         <Now />
         <CommitsSection />
         <Projects />
+        <BlogSection />
       </main>
       <Contact />
     </>
@@ -57,6 +60,7 @@ export default function App() {
     <>
       <Routes>
         <Route path="/commits" element={<Commits />} />
+        <Route path="/blog/:slug" element={<BlogPost />} />
         <Route
           path="/frontend"
           element={

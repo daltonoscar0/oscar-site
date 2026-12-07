@@ -47,5 +47,5 @@ export const site = {
   ],
 
   // Tags used by the Projects page filter.
-  tags: ["GitHub project", "academic paper"],
+  tags: ["GitHub project", "academic paper", "essay"],
 };

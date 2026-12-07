@@ -1435,3 +1435,147 @@ a.card:hover {
 .took .course-code {
   text-underline-offset: 2px;
 }
+
+/* blog: the section on the home page reuses .list; posts live at /blog/:slug
+   and are set in a monospace face, with paragraph numbers in the gutter
+   like line numbers in an editor */
+.blog-list .px {
+  margin-left: 0;
+}
+.post-page {
+  --code: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 28px var(--gutter) calc(var(--dock-h) + 80px);
+  font-family: var(--code);
+}
+.post-path {
+  font-size: 12px;
+  color: var(--muted);
+}
+.post-path a {
+  color: var(--ink);
+}
+.post-path a:hover,
+.post-meta a:hover,
+.post-notes a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.post-head {
+  margin: 56px 0 48px 56px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ink);
+}
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.post-meta a {
+  color: var(--ink);
+}
+.post-title {
+  margin-top: 22px;
+  font-family: var(--sans);
+  font-size: clamp(34px, 5vw, 54px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.post-sub {
+  color: var(--muted);
+}
+.post-by {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.post-body {
+  font-size: 15px;
+  line-height: 1.75;
+}
+.post-para {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  scroll-margin-top: 24px;
+}
+.post-para + .post-para {
+  margin-top: 1.1em;
+}
+.post-ln {
+  font-size: 12px;
+  line-height: 2.2;
+  color: var(--faint);
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+a.post-ln:hover,
+.post-para:target .post-ln {
+  color: var(--ink);
+}
+.post-para:target p {
+  background: var(--wash);
+}
+.post-ref {
+  font-size: 0.7em;
+  line-height: 0;
+}
+.post-ref a {
+  color: var(--muted);
+  padding: 0 1px;
+}
+.post-ref a:hover {
+  color: var(--ink);
+}
+.post-notes {
+  margin: 72px 0 0 56px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.post-h2 {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.post-notes li {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  scroll-margin-top: 24px;
+}
+.post-notes li + li {
+  margin-top: 10px;
+}
+.post-notes li .post-ln {
+  line-height: 1.6;
+}
+.post-notes li:target {
+  background: var(--wash);
+}
+.post-back {
+  color: var(--muted);
+}
+.post-foot {
+  margin: 72px 0 0 56px;
+}
+.post-foot .side-link {
+  font-family: var(--code);
+}
+@media (max-width: 640px) {
+  .post-head,
+  .post-notes,
+  .post-foot {
+    margin-left: 0;
+  }
+  .post-para {
+    grid-template-columns: 34px 1fr;
+  }
+  .post-body {
+    font-size: 14px;
+  }
+}
