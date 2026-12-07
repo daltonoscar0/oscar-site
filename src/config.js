@@ -30,9 +30,8 @@ export const site = {
     username: "opd68",
   },
 
-  lastfm: {
-    username: "OscarTaco1",
-    apiKey: "c5098a6e816ecb529c06ded15a1c6b0e",
+  listenbrainz: {
+    username: "daltonoscar0",
   },
 
   contact: [

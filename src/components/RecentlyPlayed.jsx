@@ -1,42 +1,65 @@
 import { useState, useEffect } from "react";
 import { site } from "../config.js";
 
-const { username, apiKey } = site.lastfm;
-const profile = `https://www.last.fm/user/${username}`;
+const { username } = site.listenbrainz;
+const profile = `https://listenbrainz.org/user/${username}`;
+const API = `https://api.listenbrainz.org/1/user/${encodeURIComponent(username)}`;
 const POLL_MS = 60_000;
+
+// Cover art is keyed by the release a listen was matched to. Plenty of
+// listens have no match and plenty of releases have no art, so the image
+// hides itself on error and leaves the blank square behind it.
+function coverArt(meta) {
+  const mbid = meta.additional_info?.release_mbid || meta.mbid_mapping?.release_mbid;
+  return mbid ? `https://coverartarchive.org/release/${mbid}/front-250` : "";
+}
+
+function toTrack(listen, nowPlaying) {
+  const meta = listen.track_metadata || {};
+  const recording = meta.additional_info?.recording_mbid || meta.mbid_mapping?.recording_mbid;
+  return {
+    name: meta.track_name || "",
+    artist: meta.artist_name || "",
+    art: coverArt(meta),
+    href:
+      meta.additional_info?.origin_url ||
+      (recording ? `https://listenbrainz.org/track/${recording}` : profile),
+    nowPlaying,
+  };
+}
+
+const same = (a, b) => a && b && a.name === b.name && a.artist === b.artist;
 
 export default function RecentlyPlayed() {
   const [tracks, setTracks] = useState(null);
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    if (!apiKey) return;
+    if (!username) return;
     let cancelled = false;
     // The last answer worth showing. A poll that fails after a good one
     // leaves those tracks up rather than replacing them with an error.
     let lastGood = null;
 
+    async function get(path) {
+      const res = await fetch(`${API}/${path}`);
+      const data = await res.json().catch(() => null);
+      // A missing user comes back as 404 with {code, error} in the body,
+      // so check both the status and what arrived.
+      if (!res.ok || !data?.payload) throw new Error(data?.error || `listenbrainz ${res.status}`);
+      return data.payload.listens || [];
+    }
+
     async function load() {
       try {
-        const url =
-          `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks` +
-          `&user=${encodeURIComponent(username)}&api_key=${apiKey}` +
-          `&format=json&limit=3`;
-        const res = await fetch(url);
-        const data = await res.json().catch(() => null);
-        // Last.fm reports trouble in the body as readily as in the status
-        // (a dead key, a gated method, a rate limit), so the body decides.
-        if (!res.ok || !data || data.error) {
-          throw new Error(data?.message || `last.fm ${res.status}`);
-        }
-        const list = data.recenttracks?.track;
-        const played = (Array.isArray(list) ? list : list ? [list] : []).map((t) => ({
-          name: t.name,
-          artist: t.artist?.["#text"] || "",
-          art: t.image?.find((i) => i.size === "medium")?.["#text"] || "",
-          href: t.url,
-          nowPlaying: t["@attr"]?.nowplaying === "true",
-        }));
+        // What is playing is a nicety; the recent listens are the card.
+        const [recent, playing] = await Promise.all([
+          get("listens?count=3"),
+          get("playing-now").catch(() => []),
+        ]);
+        const now = playing.length ? toTrack(playing[0], true) : null;
+        const rest = recent.map((l) => toTrack(l, false)).filter((t) => !same(t, now));
+        const played = (now ? [now, ...rest] : rest).slice(0, 3);
         if (cancelled) return;
         lastGood = played;
         setTracks(played);
@@ -58,13 +81,13 @@ export default function RecentlyPlayed() {
     <div className="live">
       <p className="live-label">recently played</p>
 
-      {!apiKey ? (
+      {!username ? (
         <div className="card card-empty">
-          No Last.fm key set in <code>src/config.js</code>.
+          No ListenBrainz user set in <code>src/config.js</code>.
         </div>
       ) : error ? (
         <a className="card card-empty" href={profile} target="_blank" rel="noreferrer">
-          Last.fm isn’t answering right now. See last.fm/{username} ↗
+          ListenBrainz isn’t answering right now. See listenbrainz.org/user/{username} ↗
         </a>
       ) : !tracks ? (
         <div className="card card-empty">loading…</div>
@@ -77,7 +100,13 @@ export default function RecentlyPlayed() {
           {tracks.map((t, i) => (
             <a key={`${t.href}-${i}`} className="track" href={t.href} target="_blank" rel="noreferrer">
               {t.art ? (
-                <img className="track-art" src={t.art} alt="" loading="lazy" />
+                <img
+                  className="track-art"
+                  src={t.art}
+                  alt=""
+                  loading="lazy"
+                  onError={(e) => (e.currentTarget.style.visibility = "hidden")}
+                />
               ) : (
                 <div className="track-art" aria-hidden="true" />
               )}

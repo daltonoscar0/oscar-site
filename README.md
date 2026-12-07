@@ -57,11 +57,15 @@ with `<Pixel glyph="name" />`.
   requests a minute per visitor, so pages are cached in sessionStorage
   for 10 minutes. Opening a commit makes one more request for its file
   list.
-- Recently played comes from Last.fm (`OscarTaco1`), refreshed every
-  60 seconds. Last.fm now answers `403 / error 33, Pro Required` for every
-  method unless the account that owns the API key has Last.fm Pro, so the
-  card links to the profile until that account is subscribed. A new key
-  from the same account gets the same answer.
+- Recently played comes from ListenBrainz (`daltonoscar0`), refreshed every
+  60 seconds: `playing-now` and `listens` are read together, whatever is
+  playing goes first with a live dot, and the card holds three rows. No key
+  or account is needed. Album art is the Cover Art Archive front cover for
+  the release a listen was matched to, and a row falls back to a blank
+  square when there is no match or no art. Rows link to the scrobble's
+  `origin_url` when it has one, otherwise to the track on listenbrainz.org.
+  This replaced Last.fm, which answers `403 / error 33, Pro Required` for
+  every method unless the account owning the API key has Last.fm Pro.
 
 ## Deploy
 
