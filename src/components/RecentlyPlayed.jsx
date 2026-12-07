@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { site } from "../config.js";
 
 const { username, apiKey } = site.lastfm;
+const profile = `https://www.last.fm/user/${username}`;
 const POLL_MS = 60_000;
 
 export default function RecentlyPlayed() {
@@ -11,6 +12,9 @@ export default function RecentlyPlayed() {
   useEffect(() => {
     if (!apiKey) return;
     let cancelled = false;
+    // The last answer worth showing. A poll that fails after a good one
+    // leaves those tracks up rather than replacing them with an error.
+    let lastGood = null;
 
     async function load() {
       try {
@@ -19,22 +23,26 @@ export default function RecentlyPlayed() {
           `&user=${encodeURIComponent(username)}&api_key=${apiKey}` +
           `&format=json&limit=3`;
         const res = await fetch(url);
-        if (!res.ok) throw new Error("lastfm unavailable");
-        const data = await res.json();
-        const list = data?.recenttracks?.track;
-        if (!cancelled && Array.isArray(list)) {
-          setTracks(
-            list.map((t) => ({
-              name: t.name,
-              artist: t.artist?.["#text"] || "",
-              art: t.image?.find((i) => i.size === "medium")?.["#text"] || "",
-              href: t.url,
-              nowPlaying: t["@attr"]?.nowplaying === "true",
-            }))
-          );
+        const data = await res.json().catch(() => null);
+        // Last.fm reports trouble in the body as readily as in the status
+        // (a dead key, a gated method, a rate limit), so the body decides.
+        if (!res.ok || !data || data.error) {
+          throw new Error(data?.message || `last.fm ${res.status}`);
         }
+        const list = data.recenttracks?.track;
+        const played = (Array.isArray(list) ? list : list ? [list] : []).map((t) => ({
+          name: t.name,
+          artist: t.artist?.["#text"] || "",
+          art: t.image?.find((i) => i.size === "medium")?.["#text"] || "",
+          href: t.url,
+          nowPlaying: t["@attr"]?.nowplaying === "true",
+        }));
+        if (cancelled) return;
+        lastGood = played;
+        setTracks(played);
+        setError(false);
       } catch {
-        if (!cancelled) setError(true);
+        if (!cancelled && !lastGood) setError(true);
       }
     }
 
@@ -55,9 +63,9 @@ export default function RecentlyPlayed() {
           No Last.fm key set in <code>src/config.js</code>.
         </div>
       ) : error ? (
-        <div className="card card-empty">
-          Last.fm isn’t answering right now.
-        </div>
+        <a className="card card-empty" href={profile} target="_blank" rel="noreferrer">
+          Last.fm isn’t answering right now. See last.fm/{username} ↗
+        </a>
       ) : !tracks ? (
         <div className="card card-empty">loading…</div>
       ) : tracks.length === 0 ? (

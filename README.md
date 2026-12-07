@@ -58,7 +58,10 @@ with `<Pixel glyph="name" />`.
   for 10 minutes. Opening a commit makes one more request for its file
   list.
 - Recently played comes from Last.fm (`OscarTaco1`), refreshed every
-  60 seconds.
+  60 seconds. Last.fm now answers `403 / error 33, Pro Required` for every
+  method unless the account that owns the API key has Last.fm Pro, so the
+  card links to the profile until that account is subscribed. A new key
+  from the same account gets the same answer.
 
 ## Deploy
 
