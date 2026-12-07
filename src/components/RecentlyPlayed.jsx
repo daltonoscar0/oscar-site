@@ -2,28 +2,28 @@ import { useState, useEffect } from "react";
 import { site } from "../config.js";
 
 const { username } = site.listenbrainz;
-const profile = `https://listenbrainz.org/user/${username}`;
+const profile = `https://listenbrainz.org/user/${username}/`;
 const API = `https://api.listenbrainz.org/1/user/${encodeURIComponent(username)}`;
 const POLL_MS = 60_000;
 
-// Cover art is keyed by the release a listen was matched to. Plenty of
-// listens have no match and plenty of releases have no art, so the image
-// hides itself on error and leaves the blank square behind it.
+// Cover art comes from the listen's MusicBrainz match, which carries the
+// id of a picture the Cover Art Archive is known to hold. Listens that
+// were never matched have no mbid_mapping at all and keep the blank
+// square; the image also hides itself if the archive misses.
 function coverArt(meta) {
-  const mbid = meta.additional_info?.release_mbid || meta.mbid_mapping?.release_mbid;
-  return mbid ? `https://coverartarchive.org/release/${mbid}/front-250` : "";
+  const { caa_id: caaId, caa_release_mbid: release } = meta.mbid_mapping || {};
+  return caaId && release
+    ? `https://coverartarchive.org/release/${release}/${caaId}-250.jpg`
+    : "";
 }
 
 function toTrack(listen, nowPlaying) {
   const meta = listen.track_metadata || {};
-  const recording = meta.additional_info?.recording_mbid || meta.mbid_mapping?.recording_mbid;
   return {
     name: meta.track_name || "",
     artist: meta.artist_name || "",
     art: coverArt(meta),
-    href:
-      meta.additional_info?.origin_url ||
-      (recording ? `https://listenbrainz.org/track/${recording}` : profile),
+    href: meta.additional_info?.origin_url || profile,
     nowPlaying,
   };
 }

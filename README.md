@@ -60,10 +60,11 @@ with `<Pixel glyph="name" />`.
 - Recently played comes from ListenBrainz (`daltonoscar0`), refreshed every
   60 seconds: `playing-now` and `listens` are read together, whatever is
   playing goes first with a live dot, and the card holds three rows. No key
-  or account is needed. Album art is the Cover Art Archive front cover for
-  the release a listen was matched to, and a row falls back to a blank
-  square when there is no match or no art. Rows link to the scrobble's
-  `origin_url` when it has one, otherwise to the track on listenbrainz.org.
+  or account is needed. Album art comes from the Cover Art Archive, using
+  the `caa_id` and `caa_release_mbid` in a listen's `mbid_mapping`; listens
+  that were never matched to a recording have no mapping and keep the blank
+  square. Rows link to the scrobble's `origin_url`, the Spotify track, when
+  it has one, otherwise to the ListenBrainz profile.
   This replaced Last.fm, which answers `403 / error 33, Pro Required` for
   every method unless the account owning the API key has Last.fm Pro.
 
