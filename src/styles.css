@@ -240,7 +240,7 @@ main > .block:last-child {
   margin: 0 auto;
   padding: 28px var(--gutter) calc(var(--dock-h) + 24px);
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
   gap: 40px;
 }
 .hero-top {
@@ -261,6 +261,11 @@ main > .block:last-child {
   justify-content: space-between;
   gap: 40px;
   flex-wrap: wrap;
+  /* Nothing sits under the name now, so centre the block in what is left
+     of the screen rather than letting it drop onto the dock, and keep the
+     tagline with the name when it wraps underneath. */
+  align-self: center;
+  align-content: flex-end;
 }
 .hero-name {
   font-size: clamp(76px, 15vw, 196px);
@@ -275,38 +280,6 @@ main > .block:last-child {
   line-height: 1.3;
   padding-bottom: 8px;
 }
-.hero-areas {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  border-top: 1px solid var(--ink);
-}
-.hero-areas li + li {
-  border-left: 1px solid var(--rule);
-}
-.hero-areas a {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  justify-items: center;
-  gap: 18px;
-  height: 100%;
-  padding: 14px 16px 16px;
-  transition: background 0.2s ease;
-}
-.hero-areas a:hover {
-  background: var(--wash);
-}
-.hero-areas .mono-n {
-  justify-self: start;
-}
-.hero-areas .px {
-  align-self: center;
-}
-.hero-area-name {
-  justify-self: start;
-  font-family: var(--mono);
-  font-size: 12px;
-}
-
 /* about */
 .about-grid {
   display: grid;
@@ -1339,19 +1312,6 @@ a.card:hover {
   }
   .hero-degree {
     text-align: left;
-  }
-  .hero-areas {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .hero-areas li:nth-child(odd) {
-    border-left: 0;
-  }
-  .hero-areas li:nth-child(n + 3) {
-    border-top: 1px solid var(--rule);
-  }
-  .hero-areas .px {
-    width: 45px;
-    height: 45px;
   }
   .area-side {
     grid-template-columns: 44px 1fr;
