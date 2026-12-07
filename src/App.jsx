@@ -5,7 +5,7 @@ import CursorTrail from "./components/CursorTrail.jsx";
 import Hero from "./pages/Hero.jsx";
 import About from "./pages/About.jsx";
 import Research from "./pages/Research.jsx";
-import Now from "./pages/Now.jsx";
+import Lately from "./pages/Lately.jsx";
 import Projects from "./pages/Projects.jsx";
 import Contact from "./pages/Contact.jsx";
 import Commits, { CommitsSection } from "./pages/Commits.jsx";
@@ -52,7 +52,7 @@ function Home() {
         <Hero />
         <About />
         <Research />
-        <Now />
+        <Lately />
         <CommitsSection />
         <Projects />
         <BlogSection />

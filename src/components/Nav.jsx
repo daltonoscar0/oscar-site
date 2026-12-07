@@ -6,7 +6,7 @@ export const sections = [
   { id: "home", label: "home", glyph: "home" },
   { id: "about", label: "about", glyph: "about" },
   { id: "research", label: "research", glyph: "research" },
-  { id: "now", label: "now", glyph: "now" },
+  { id: "lately", label: "lately", glyph: "now" },
   { id: "commits", label: "commits", glyph: "commits" },
   { id: "projects", label: "projects", glyph: "projects" },
   { id: "blog", label: "blog", glyph: "doc" },

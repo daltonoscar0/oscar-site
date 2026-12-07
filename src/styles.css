@@ -417,60 +417,7 @@ main > .block:last-child {
   max-width: 56ch;
 }
 
-/* now */
-.now-grid {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-}
-.now-grid > li {
-  padding: 16px 22px 30px;
-}
-.now-grid > li + li {
-  border-left: 1px solid var(--rule);
-}
-.now-grid > li:first-child {
-  padding-left: 0;
-}
-.now-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 52px;
-}
-.now-grid h3 {
-  font-size: 26px;
-  font-weight: 500;
-  letter-spacing: -0.035em;
-}
-.now-grid ul,
-.now-grid > li > p {
-  margin-top: 14px;
-  font-size: 15px;
-  color: var(--muted);
-}
-.now-grid ul li {
-  padding: 8px 0;
-  border-top: 1px dashed var(--rule);
-}
-
-.took {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 14px;
-  margin-top: 12px;
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--muted);
-}
-.took .label {
-  font-size: 11px;
-  color: var(--faint);
-}
-/* music and films side by side */
+/* lately: music and films side by side */
 .live-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1270,21 +1217,6 @@ a.card:hover {
     position: static;
     grid-column: 1;
   }
-  .now-grid {
-    grid-auto-flow: row;
-    grid-template-columns: 1fr;
-  }
-  .now-grid > li,
-  .now-grid > li:first-child {
-    padding: 16px 0 26px;
-  }
-  .now-grid > li + li {
-    border-left: 0;
-    border-top: 1px solid var(--rule);
-  }
-  .now-top {
-    margin-bottom: 24px;
-  }
   .books-note {
     grid-template-columns: 1fr;
   }
@@ -1381,19 +1313,6 @@ a.card:hover {
   .select select {
     max-width: 130px;
   }
-}
-
-.course-code {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-.course-code:hover {
-  text-decoration-thickness: 2px;
-}
-.took .course-code {
-  text-underline-offset: 2px;
 }
 
 /* blog: the section on the home page reuses .list; posts live at /blog/:slug

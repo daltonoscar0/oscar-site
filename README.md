@@ -10,8 +10,8 @@ npm run build    # → dist/
 
 ## Pages
 
-- `/` is one long page: about, research, now (with books), commits,
-  projects, blog, contact.
+- `/` is one long page: about, research, lately (books, music, films),
+  commits, projects, blog, contact.
   Old links (`/about`, `/projects`, `/books`, `/contact`, `/blog`) jump to the
   matching section.
 - `/blog/<slug>` is one blog post, set in a monospace face with numbered
@@ -31,10 +31,9 @@ npm run build    # → dist/
 | ------------------------- | ------------------------- |
 | name, degree, links       | `src/config.js`           |
 | research areas            | `src/data/research.js`    |
-| now                       | `src/data/now.json`       |
 | papers                    | `src/data/works.js`       |
 | blog posts and essays     | `src/data/blog.js` (PDFs in `public/writing/`) |
-| books (shown under now)   | `src/data/books.js`       |
+| books (shown under lately) | `src/data/books.js`      |
 | pixel icons               | `GLYPHS` in `src/components/Pixel.jsx` |
 
 Nothing under `src/frontend/` or `public/frontend/` is edited here. It is

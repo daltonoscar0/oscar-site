@@ -21,7 +21,7 @@ import "./styles.css";
 const LEGACY_SECTION = {
   "/about": "about",
   "/projects": "projects",
-  "/books": "now",
+  "/books": "lately",
   "/contact": "contact",
   "/blog": "blog",
 };
