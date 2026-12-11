@@ -11,7 +11,7 @@ export const research = [
     items: [
       {
         title: "The Price of Reanalysis",
-        text: "Sole author. Garden-path effects in GPT-2-large and Pythia-1.4B are large (5 to 6.5 bits) but don't change with linear distance. Revising for the next ARR cycle.",
+        text: "Sole author. Garden-path effects in GPT-2-large and Pythia-1.4B are large (5.25 to 6.51 bits) and never grow as the ambiguous region lengthens. Across eleven models, Pythia-70M to 6.9B plus the four GPT-2 sizes, the effect modestly shrinks. Revising for the next ARR cycle.",
         href: "/papers/price-of-reanalysis.pdf",
       },
       {
@@ -84,7 +84,7 @@ export const research = [
       },
       {
         title: "Homograph disambiguation for TTS",
-        text: "Frozen-encoder linear probes on the Wikipedia Homograph Data. Matches or beats Gorman et al. (2018) with no fine-tuning.",
+        text: "Frozen-encoder linear probes on the Wikipedia Homograph Data. Matches the best published system from Gorman et al. (2018) with no fine-tuning.",
         href: gh("Contextual-Homograph-Disambiguation-for-TTS"),
       },
       {

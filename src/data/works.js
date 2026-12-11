@@ -30,7 +30,7 @@ export const papers = [
     title:
       "The Price of Reanalysis: Varying Ambiguous-Region Length in NP/Z Garden Paths to Dissociate Structural from Linear Prediction",
     description:
-      "Independent research · Shows that garden-path effects in GPT-2-large and Pythia-1.4B are large (5–6.5 bits) but invariant to linear distance, ruling out strictly local and recency-weighted linear accounts of reanalysis and establishing the behavioral pattern an encoded-but-not-used account of syntactic structure requires.",
+      "Independent research · Across eleven models, Pythia-70M to 6.9B plus the four GPT-2 sizes, garden-path effects are large at every length, 5.25 to 6.51 bits in the two models analysed in depth, which rules out strictly local prediction. The effect never grows as the ambiguous region lengthens and modestly shrinks.",
     href: "/papers/price-of-reanalysis.pdf",
     date: "2026",
     tags: ["academic paper"],

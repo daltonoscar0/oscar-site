@@ -493,10 +493,11 @@ function HeteronymTable() {
         Published with Gorman, Mazovetskiy and Nikolaev (LREC 2018), whose best
         system scores {r.pos_baseline?.paper_best_hybrid_micro} on it. A
         part-of-speech tagger with a majority vote already reaches{" "}
-        {r.pos_baseline?.pos_rule_micro} here, and that — not the{" "}
-        {r.pos_baseline?.mle_micro} most-likely-reading baseline — is the number
-        worth beating. 95% interval [{r.micro_ci[0]}, {r.micro_ci[1]}], so this
-        is a consistent lead over the paper rather than a separated one.
+        {r.pos_baseline?.pos_rule_micro} here, and that, not the{" "}
+        {r.pos_baseline?.mle_micro} most-likely-reading baseline, is the number
+        worth beating. At {r.micro} with a 95% interval of [{r.micro_ci[0]},{" "}
+        {r.micro_ci[1]}], this probe matches the paper's best system rather than
+        separating from it.
       </p>
       <div className="fx-scroll">
         <table>
